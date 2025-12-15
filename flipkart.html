@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @keyframes slide {
+            0%{transform: translate(0%);}
+            20%{transform: translate(0%);}
+            25%{transform: translate(-100%);}
+            45%{transform: translate(-100%);}
+            50%{transform: translate(-200%);}
+            70%{transform: translate(-200%);}
+            75%{transform: translate(-300%);}; 
+            95%{transform: translate(-300%);}  
+            100%{transform: translate(-400%);}
+        }
+        ::-webkit-scrollbar{
+            display: none;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: white;
+            width: 100vw;
+            height: 100vh;
+        }
+        main{
+            width: 100%;
+            height: 100%;
+        }
+        section{
+            margin-top: 80px;
+        }
+        nav{
+            width: 100%;
+            height: 10%;
+            top: 0;
+            z-index: 1000;
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            list-style: none;
+            border-bottom: 2px solid;
+            background-color: #fff;
+        }
+        nav>div>input{
+            width: 100%;
+            height: 50px;
+            border-radius: 10px;
+            background-color: aliceblue;
+            border: none;
+            font-size: 15px;
+        }
+        .search{
+            width:  710px;
+            height:80%;
+            left: 10px;
+        }
+        .cart{
+            border-radius: 5px;
+            height: 50px;
+            width: 80px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 20px;
+            font-family: Arial, sans-serif;
+            display: flex;align-items: center;
+            gap: 5px;
+        }
+        
+
+        .seller{
+            font-size: 18px;
+            width: 150px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            gap: 5px;
+            position: relative;
+        }
+        .seller>li{
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+
+        }
+        
+        
+.ads{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 30vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scroll-snap-stop: always;
+    flex-wrap: nowrap;
+    margin: auto;
+}
+.container{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 30vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scroll-snap-stop: always;
+    flex-wrap: nowrap;
+    margin: auto;
+    
+}
+.container1{
+    display: flex;
+    flex-direction: column;
+    background-color:white;
+    border: 2px solid black;
+    width: 80%;
+    height: 300px;
+    /* justify-content: start; */
+    overflow-y: hidden;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type:x mandatory;
+    scroll-snap-align: start;
+    gap: 20px;
+}
+.container1>div{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 20px;
+    /* align-items: center; */
+}
+.accesories{
+    height: 180px;
+    width: 205px;
+    margin: 10px;
+}
+.accesories:hover{
+    height: 200px;
+    width: 215px;
+}
+/* .accessories:nth-child(2){
+    background-color:red;
+} */
+.ad{
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex : 0 0 100%;
+    gap: 10px;
+    position: relative;
+    animation: slide 10s infinite ease-in-out 2s; 
+} 
+.parent{
+    height: 40px;
+    width: 150px;
+    display: block;
+    text-align: center;
+    list-style: none;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+   
+
+}
+.login>h5,.login>span{
+    font-size: 20px;
+    font-weight: 500;
+}
+.login>span{
+    transform: rotate(90deg);
+
+}
+.parent:hover .login>span{
+    transform: rotate(270deg);
+
+}
+.login{
+    display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 13px;
+        }
+.parent:hover{
+    background-color: #25a6ec;
+}
+.child{
+    background-color: #fff;
+    display: none;
+    height: 300px;
+    width: 300px;
+    position: absolute;
+    
+
+}
+.childs{
+    gap: 20px;
+    font-size: 20px;
+    padding: 10px;
+}
+.parent:hover .child{
+    display: block;
+    text-align: center;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <nav>
+            <div class="logo"><img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/fkheaderlogo_exploreplus-44005d.svg" width="160" height="40" title="Flipkart"></div>
+            <div class="search"><input type="text" placeholder="Search for products,Brands and more"></div>
+            <div>
+         <ul class="parent">
+        <div class="login"><img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/profile-52e0dc.svg" alt="Login" class="-dOa_b L_FVxe" width="24" height="24"><h5>Login</h5><span>&gt;</span></div>
+        <div class="child">
+        <li class="childs">login</li>
+        <li class="childs">Register</li>
+        <li class="childs">orders</li>
+        <li class="childs">wishlist</li>
+        <li class="childs">Rewards</li>
+        </div>
+       </ul> 
+            </div> 
+            </div>
+            <div class="cart"><img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/header_cart-eed150.svg" alt="Cart" class="_1XmrCc" width="24" height="24"><li>Cart</li></div>
+            <div class="seller"><img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/Store-9eeae2.svg" alt="Become a Seller" class="_1XmrCc"><li>Become a Seller</li></div>
+            <div class="options"><img class="-dOa_b" src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/header_3verticalDots-ea7819.svg" width="24" height="24" alt="Dropdown with more help links"></div>
+        </nav>
+        <section>
+             <div class="container">
+                 <div class="ads">  
+                    <div class="ad"><img src="https://rukminim2.flixcart.com/fk-p-flap/1620/270/image/11b96e3a4718734a.jpeg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="true" loading="lazy" fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: cover; aspect-ratio: 211 / 35;" srcset="https://rukminim2.flixcart.com/fk-p-flap/480/80/image/11b96e3a4718734a.jpeg?q=80 1x, https://rukminim2.flixcart.com/fk-p-flap/960/160/image/11b96e3a4718734a.jpeg?q=60 2x, "></div>
+                    <div class="ad"><img src="https://rukminim1.flixcart.com/fk-p-flap/1620/270/image/1338bd4fc60390d8.jpg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="true" loading="lazy" fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: cover; aspect-ratio: 211 / 35;" srcset="https://rukminim1.flixcart.com/fk-p-flap/480/80/image/1338bd4fc60390d8.jpg?q=80 1x, https://rukminim1.flixcart.com/fk-p-flap/960/160/image/1338bd4fc60390d8.jpg?q=60 2x, "></div>
+                    <div class="ad"><img src="https://rukminim1.flixcart.com/fk-p-flap/1620/270/image/b1317a13ec02a499.jpg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="true" loading="lazy" fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: cover; aspect-ratio: 211 / 35;" srcset="https://rukminim1.flixcart.com/fk-p-flap/480/80/image/b1317a13ec02a499.jpg?q=80 1x, https://rukminim1.flixcart.com/fk-p-flap/960/160/image/b1317a13ec02a499.jpg?q=60 2x, "></div>
+                    <div class="ad"><img src="https://rukminim1.flixcart.com/fk-p-flap/1620/270/image/5b309e98775e22e4.jpg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="true" loading="lazy" fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: cover; aspect-ratio: 211 / 35;" srcset="https://rukminim1.flixcart.com/fk-p-flap/480/80/image/5b309e98775e22e4.jpg?q=80 1x, https://rukminim1.flixcart.com/fk-p-flap/960/160/image/5b309e98775e22e4.jpg?q=60 2x, "></div>
+                    <div class="ad"><img src="https://rukminim2.flixcart.com/fk-p-flap/1620/270/image/11b96e3a4718734a.jpeg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="true" loading="lazy" fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: cover; aspect-ratio: 211 / 35;" srcset="https://rukminim2.flixcart.com/fk-p-flap/480/80/image/11b96e3a4718734a.jpeg?q=80 1x, https://rukminim2.flixcart.com/fk-p-flap/960/160/image/11b96e3a4718734a.jpeg?q=60 2x, "></div>
+                </div>
+            </div>
+        </section> 
+        <section>
+            <div class="container1">
+                <h1>Top Deals</h1>
+                <div>
+                <div class="accesories"><img src="https://rukminim2.flixcart.com/image/120/120/xif0q/projector/4/x/3/atom-3x-native-fhd-1080p-4k-support-13-0-android-projector-300-original-imahbxepqgqurfh7.jpeg?q=80" alt="Image" class="" style="filter:none;opacity:1;transition:filter 0.5s ease-in-out, opacity 0.5s ease-in-out;width:100%;margin:auto;display:block;object-fit:contain;aspect-ratio:1/1" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim2.flixcart.com/image/40/40/xif0q/projector/4/x/3/atom-3x-native-fhd-1080p-4k-support-13-0-android-projector-300-original-imahbxepqgqurfh7.jpeg?q=80 1x, https://rukminim2.flixcart.com/image/80/80/xif0q/projector/4/x/3/atom-3x-native-fhd-1080p-4k-support-13-0-android-projector-300-original-imahbxepqgqurfh7.jpeg?q=60 2x, " fetchpriority="auto"></div>
+                <div class="accesories"><img src="https://rukminim2.flixcart.com/image/120/120/kcf4lu80/speaker/mobile-tablet-speaker/h/u/f/srs-xb23-sony-original-imaftk66vjxp86h5.jpeg?q=80" alt="Image" class="" style="filter:none;opacity:1;transition:filter 0.5s ease-in-out, opacity 0.5s ease-in-out;width:100%;margin:auto;display:block;object-fit:contain;aspect-ratio:1/1" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim2.flixcart.com/image/40/40/kcf4lu80/speaker/mobile-tablet-speaker/h/u/f/srs-xb23-sony-original-imaftk66vjxp86h5.jpeg?q=80 1x, https://rukminim2.flixcart.com/image/80/80/kcf4lu80/speaker/mobile-tablet-speaker/h/u/f/srs-xb23-sony-original-imaftk66vjxp86h5.jpeg?q=60 2x, " fetchpriority="auto"></div>
+                <div class="accesories"><img src="https://rukminim2.flixcart.com/image/120/120/xif0q/monitor/u/m/b/-original-imah8rcwxbyk3nft.jpeg?q=80" alt="Image" class="" style="filter:none;opacity:1;transition:filter 0.5s ease-in-out, opacity 0.5s ease-in-out;width:100%;margin:auto;display:block;object-fit:contain;aspect-ratio:1/1" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim2.flixcart.com/image/40/40/xif0q/monitor/u/m/b/-original-imah8rcwxbyk3nft.jpeg?q=80 1x, https://rukminim2.flixcart.com/image/80/80/xif0q/monitor/u/m/b/-original-imah8rcwxbyk3nft.jpeg?q=60 2x, " fetchpriority="auto"></div>
+                <div class="accesories"><img src="https://rukminim2.flixcart.com/image/120/120/xif0q/monitor/w/i/f/-original-imahagy2cefszqgy.jpeg?q=80" alt="Image" class="" style="filter:none;opacity:1;transition:filter 0.5s ease-in-out, opacity 0.5s ease-in-out;width:100%;margin:auto;display:block;object-fit:contain;aspect-ratio:1/1" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim2.flixcart.com/image/40/40/xif0q/monitor/w/i/f/-original-imahagy2cefszqgy.jpeg?q=80 1x, https://rukminim2.flixcart.com/image/80/80/xif0q/monitor/w/i/f/-original-imahagy2cefszqgy.jpeg?q=60 2x, " fetchpriority="auto"></div>
+                <div class="accesories"><img src="https://rukminim2.flixcart.com/image/120/120/xif0q/dslr-camera/o/5/9/autofocus-16x-digital-zoom-rechargeable-camera-48-4k-ultra-hd-original-imahcy7gnjqpdqum.jpeg?q=80" alt="Image" class="" style="filter:none;opacity:1;transition:filter 0.5s ease-in-out, opacity 0.5s ease-in-out;width:100%;margin:auto;display:block;object-fit:contain;aspect-ratio:1/1" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim2.flixcart.com/image/40/40/xif0q/dslr-camera/o/5/9/autofocus-16x-digital-zoom-rechargeable-camera-48-4k-ultra-hd-original-imahcy7gnjqpdqum.jpeg?q=80 1x, https://rukminim2.flixcart.com/image/80/80/xif0q/dslr-camera/o/5/9/autofocus-16x-digital-zoom-rechargeable-camera-48-4k-ultra-hd-original-imahcy7gnjqpdqum.jpeg?q=60 2x, " fetchpriority="auto"></div>
+                <div class="accesories"><img src="https://rukminim1.flixcart.com/image/120/120/xif0q/smartwatch/5/v/s/-original-imagxrhetgfuebnn.jpeg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim1.flixcart.com/image/40/40/xif0q/smartwatch/5/v/s/-original-imagxrhetgfuebnn.jpeg?q=80 1x, https://rukminim1.flixcart.com/image/80/80/xif0q/smartwatch/5/v/s/-original-imagxrhetgfuebnn.jpeg?q=60 2x, " fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: contain; aspect-ratio: 1 / 1;"></div>
+                <div class="accesories"><img src="https://rukminim1.flixcart.com/image/120/120/l58iaa80/headphone/k/z/m/nord-buds-ce-oneplus-original-imagfyk4hyvgg6ze.jpeg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim1.flixcart.com/image/40/40/l58iaa80/headphone/k/z/m/nord-buds-ce-oneplus-original-imagfyk4hyvgg6ze.jpeg?q=80 1x, https://rukminim1.flixcart.com/image/80/80/l58iaa80/headphone/k/z/m/nord-buds-ce-oneplus-original-imagfyk4hyvgg6ze.jpeg?q=60 2x, " fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: contain; aspect-ratio: 1 / 1;"></div>
+                <div class="accesories">
+                    <img src="https://rukminim1.flixcart.com/image/120/120/xif0q/printer/s/8/d/-original-imafkykednshkhx5.jpeg?q=90" alt="Image" class="" aria-busy="false" data-highres-loaded="false" loading="lazy" srcset="https://rukminim1.flixcart.com/image/40/40/xif0q/printer/s/8/d/-original-imafkykednshkhx5.jpeg?q=80 1x, https://rukminim1.flixcart.com/image/80/80/xif0q/printer/s/8/d/-original-imafkykednshkhx5.jpeg?q=60 2x, " fetchpriority="auto" style="filter: none; opacity: 1; transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out; width: 100%; margin: auto; display: block; object-fit: contain; aspect-ratio: 1 / 1;">
+                </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
